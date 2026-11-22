@@ -397,6 +397,13 @@ export const techTalks = [
 
 export const notebooks = [
   {
+    slug: 'lebih-cepat-kalau-saya-sendiri-sains-di-balik-anak-dan-pekerjaan-rumah',
+    title: 'Lebih Cepat Kalau Saya Sendiri: Sains di Balik Anak dan Pekerjaan Rumah',
+    tags: ['Parenting', 'Pekerjaan Rumah', 'Psikologi Anak', 'Fatherhood', 'Sains'],
+    date: '2026-11-22',
+    content: '/contents/notebooks/26/11/22_01.md',
+  },
+  {
     slug: 'percaya-diri-bukan-akurat-sains-wawancara-terstruktur',
     title: 'Percaya Diri Bukan Berarti Akurat: Sains di Balik Wawancara Kerja Terstruktur',
     tags: ['Engineering Leadership', 'Hiring', 'Structured Interview', 'Recruitment', 'Engineering Management'],
