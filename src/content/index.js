@@ -397,6 +397,13 @@ export const techTalks = [
 
 export const notebooks = [
   {
+    slug: 'seratus-pertanyaan-sebelum-tidur-sains-di-balik-fase-kenapa-anak',
+    title: 'Seratus Pertanyaan Sebelum Tidur: Sains di Balik Fase "Kenapa" pada Anak',
+    tags: ['Parenting', 'Psikologi Anak', 'Rasa Ingin Tahu', 'Fatherhood', 'Sains'],
+    date: '2026-11-29',
+    content: '/contents/notebooks/26/11/29_01.md',
+  },
+  {
     slug: 'lebih-cepat-kalau-saya-sendiri-sains-di-balik-anak-dan-pekerjaan-rumah',
     title: 'Lebih Cepat Kalau Saya Sendiri: Sains di Balik Anak dan Pekerjaan Rumah',
     tags: ['Parenting', 'Pekerjaan Rumah', 'Psikologi Anak', 'Fatherhood', 'Sains'],
