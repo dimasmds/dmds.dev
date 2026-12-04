@@ -397,6 +397,13 @@ export const techTalks = [
 
 export const notebooks = [
   {
+    slug: 'syukur-bukan-perasaan-tapi-pekerjaan',
+    title: 'Syukur Bukan Perasaan, Tapi Pekerjaan: Dari Kitab Ihya ke Lab Psikologi',
+    tags: ['Islami', 'Syukur', 'Psikologi', 'Gratitude', 'Spiritual'],
+    date: '2026-12-04',
+    content: '/contents/notebooks/26/12/04_01.md',
+  },
+  {
     slug: 'seratus-pertanyaan-sebelum-tidur-sains-di-balik-fase-kenapa-anak',
     title: 'Seratus Pertanyaan Sebelum Tidur: Sains di Balik Fase "Kenapa" pada Anak',
     tags: ['Parenting', 'Psikologi Anak', 'Rasa Ingin Tahu', 'Fatherhood', 'Sains'],
