@@ -397,6 +397,13 @@ export const techTalks = [
 
 export const notebooks = [
   {
+    slug: 'kapan-selesai-planning-fallacy-dan-sains-estimasi-software',
+    title: 'Kapan Selesai? Sains di Balik Estimasi yang Selalu Terlalu Optimis',
+    tags: ['Engineering Leadership', 'Planning Fallacy', 'Estimasi', 'Engineering Management', 'Psikologi'],
+    date: '2026-12-09',
+    content: '/contents/notebooks/26/12/09_01.md',
+  },
+  {
     slug: 'syukur-bukan-perasaan-tapi-pekerjaan',
     title: 'Syukur Bukan Perasaan, Tapi Pekerjaan: Dari Kitab Ihya ke Lab Psikologi',
     tags: ['Islami', 'Syukur', 'Psikologi', 'Gratitude', 'Spiritual'],
