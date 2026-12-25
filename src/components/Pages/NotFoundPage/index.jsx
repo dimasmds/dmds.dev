@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import './style.scss';
 
 function NotFoundPage() {
@@ -12,9 +11,9 @@ function NotFoundPage() {
           Mungkin halaman ini sudah dipindahkan, dihapus, atau memang tidak pernah ada.
           Atau mungkin kamu tersesat di internet?
         </p>
-        <Link to="/" className="not-found__back-link">
+        <a href="/" className="not-found__back-link">
           ← Kembali ke Beranda
-        </Link>
+        </a>
       </div>
     </main>
   );

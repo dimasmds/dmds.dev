@@ -2,9 +2,15 @@
   command = "npm run build:prerender"
   publish = "dist"
 
+# A file of an older version of the room is gone, and must not become a page
+[[redirects]]
+  from = "/room/*"
+  to = "/404.html"
+  status = 404
+
 # SPA fallback: serve prerendered static files first (automatic),
-# then fall back to index.html for any unmatched routes
+# then fall back to the shell of the app (index.html is the 3D room, see scripts/room.mjs)
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/app.html"
   status = 200

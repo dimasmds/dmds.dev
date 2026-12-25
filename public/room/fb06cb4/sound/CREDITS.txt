@@ -1,0 +1,3 @@
+Piano recordings: Salamander Grand Piano by Alexander Holm.
+License: Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/
+MP3 versions from the Tone.js project, https://tonejs.github.io/audio/salamander/

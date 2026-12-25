@@ -52,7 +52,12 @@ function Navigation(props) {
                   url,
                 }) => (
                   <li key={name}>
-                    <Link to={url} onClick={onNavigationClick} className={activeMenu === name ? 'active' : ''}>{capitalizeFirstLetter(name)}</Link>
+                    {url === '/' ? (
+                      // The home page is the 3D room, not a page of this app.
+                      <a href={url}>{capitalizeFirstLetter(name)}</a>
+                    ) : (
+                      <Link to={url} onClick={onNavigationClick} className={activeMenu === name ? 'active' : ''}>{capitalizeFirstLetter(name)}</Link>
+                    )}
                   </li>
                 ))
               }

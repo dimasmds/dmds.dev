@@ -1,0 +1,2 @@
+screensaver.bin: the Omarchy logo (https://omarchy.org), animated with ttfx (https://github.com/omacom/ttfx), a port of
+TerminalTextEffects by ChrisBuilds (https://github.com/ChrisBuilds/terminaltexteffects). Both MIT.
