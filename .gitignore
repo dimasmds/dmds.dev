@@ -1,31 +1,16 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
-
-# production
-/build
-
-# misc
-.DS_Store
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-.netlify
-
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# ide
-.idea
-.vscode
+node_modules/
 dist/
+.blender-python/
+.bake/
+blender/previews/
+*.blend
+*.blend1
+# Private photos of the real room: guide for modelling, never published.
+reference/
+# Notes while building it.
+inventory.md
+# Raw light from Blender, about 100 MB. Baked again by blender/build.sh; the site uses public/room/light.
+assets/light/
+.playwright-mcp/
+__pycache__/
+.lilypond/

@@ -1,70 +1,60 @@
-# Getting Started with Create React App
+# dmds.dev
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My home page: a tour of my workspace in 3D, and my notebooks. Three.js and React, with a room made and lit in Blender.
 
-## Available Scripts
+```sh
+npm install
+npm run dev      # http://localhost:5173
+npm run build
+```
 
-In the project directory, you can run:
+Netlify builds every push to `master` and puts it live. A pull request gets a preview first.
 
-### `npm start`
+## Add a notebook
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Copy `content/notebooks/_contoh.md` to `content/notebooks/<address>.md` and write. An audio version is a file with the same name beside it: `<address>.mp3`. Pictures go to `content/notebooks/pictures/`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The notebook is then a page of its own at `/notebooks/<address>/`, complete without a script, with what search engines want to know. It is also in the list, on the computer in the room, in `rss.xml` and in `sitemap.xml`.
 
-### `npm test`
+| At the top | |
+| --- | --- |
+| `title`, `date` | Needed. The date looks like `2026-12-31`. |
+| `about` | Needed: `Leadership`, `Family`, `Faith`, `Technology` or `Stories`. |
+| `tags` | With commas between them. They decide what is under "Baca juga". |
+| `summary` | For search engines and previews of the link. Without it, the first lines. |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Add a portfolio article
 
-### `npm run build`
+Copy `content/portfolio/_example.md` to `content/portfolio/<address>.md` and write. That is all: the page, the list of my work, the files, the terminal and the text for search engines follow by themselves. The address is then `/#monitor-<address>`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| At the top | |
+| --- | --- |
+| `title`, `summary` | Needed. |
+| `order` | Its place among the others. Without it, last. |
+| `figure` | A number and what it counts: `150,000+ \| submissions graded` |
+| `next` | Where to go on, and why: `monolith \| The codebase behind it.` Without it, the article after this one. |
+| `role`, `tagline` | Only for the articles that tell the story on the page "My work". Others are listed below it. |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Pictures lie next to the file. A file whose name starts with `_` is a draft. The build stops with the name of the file if something is missing or a link leads nowhere.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Special blocks are fenced code with one of these names: `figures`, `bars`, `points`, `history`, `courses`, `autograder`, `risk`. The first five show what is in them, one row for each line; the last two are small programs of their own. To add one, write a component and put it in `src/desktop/blocks/index.ts`.
 
-### `npm run eject`
+## Where things are
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| | |
+| --- | --- |
+| `content/` | Notebooks and portfolio articles |
+| `src/App.tsx` | The tour: where the visitor is, and what happens when they touch something |
+| `src/tour/` | Its parts: music, sounds, light, keyboard, address |
+| `src/room/` | The scene: loading it, and making it ready to be drawn |
+| `src/light/` | The baked light and the materials that use it |
+| `src/objects/` | Things that do something: cup, keyboard, lanyard, curtains, games, music book |
+| `src/camera/`, `src/sound/`, `src/ui/` | Moving around, what is heard, and the words and buttons |
+| `src/reading/` | The pages for reading: styles, and the diagrams |
+| `src/desktop/` | The computer on the monitor, with its browser and terminal |
+| `src/cards/` | The card table on the MacBook |
+| `src/things.ts` | What can be touched, and which view leads to which |
+| `vite/` | What happens while building: notebooks and articles are read, their pages, feed and sitemap written |
+| `public/room/` | What the room loads: model, light, music, pictures. Made by the scripts below |
+| `blender/` | The room itself: `npm run model` |
+| `scripts/` | Packing the model and the light |

@@ -1,0 +1,742 @@
+/* The card table on the MacBook, in the manner of Basecamp's. */
+.table {
+  --back: #fff;
+  --ink: #283136;
+  --soft: #667078;
+  --edge: #dfe3e5;
+  --card: #fff;
+  --blue: #2b6fce;
+  --triage: #8a9399;
+  --notnow: #8d9599;
+  --thinking: #a585ee;
+  --brewing: #e39a33;
+  --review: #e2704a;
+  --done: #58a868;
+  --tint: 10%;
+  color-scheme: light;
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--back);
+  color: var(--ink);
+  font: 16px/1.35 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: clip-path 0.5s var(--gentle), opacity 0.25s, visibility 0s;
+  clip-path: inset(0 round 0);
+}
+
+.table[data-look='dark'] {
+  --back: #1b2328;
+  --ink: #e4e9eb;
+  --soft: #9aa6ad;
+  --edge: #344047;
+  --card: #263037;
+  --blue: #3d7fdb;
+  --tint: 15%;
+  color-scheme: dark;
+}
+
+.asleep .table {
+  clip-path: inset(var(--off-y, 10%) var(--off-x, 10%) round 6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: clip-path 0.3s var(--gentle), opacity 0.3s, visibility 0s 0.3s;
+}
+
+.table *,
+.table *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.table :is(h1, h2, p) {
+  margin: 0;
+}
+
+.table button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  backdrop-filter: none;
+  color: inherit;
+  text-align: left;
+}
+
+.table :is(button, input):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.table [data-of='triage'],
+.table [data-column='triage'] {
+  --of: var(--triage);
+}
+.table [data-of='notnow'],
+.table [data-column='notnow'] {
+  --of: var(--notnow);
+}
+.table [data-of='thinking'],
+.table [data-column='thinking'] {
+  --of: var(--thinking);
+}
+.table [data-of='brewing'],
+.table [data-column='brewing'] {
+  --of: var(--brewing);
+}
+.table [data-of='review'],
+.table [data-column='review'] {
+  --of: var(--review);
+}
+.table [data-of='done'],
+.table [data-column='done'] {
+  --of: var(--done);
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(48px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 28px 0;
+  border-bottom: 1px solid var(--edge);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.table .leave {
+  min-height: 44px;
+  font-weight: 400;
+}
+
+.table .leave:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 22px 28px 20px;
+}
+
+.top h1 {
+  margin-right: 10px;
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.table .add {
+  min-height: 40px;
+  padding: 0 16px;
+  background: var(--blue);
+  color: #fff;
+}
+
+.table .add:hover {
+  background: color-mix(in srgb, var(--blue) 86%, #000);
+}
+
+.add b {
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 0;
+}
+
+.table .wormhole {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  margin-left: auto;
+  padding: 0 10px 0 16px;
+  background: color-mix(in srgb, #4f9dea 9%, var(--back));
+  font-size: 15px;
+}
+
+.wormhole strong {
+  font-weight: 600;
+}
+
+.wormhole svg {
+  flex: none;
+  color: #4f9dea;
+}
+
+.wormhole:hover svg,
+.wormhole[data-over] svg {
+  animation: swirl 1.6s linear infinite;
+}
+
+.table .wormhole[data-over] {
+  background: color-mix(in srgb, #4f9dea 28%, var(--back));
+}
+
+@keyframes swirl {
+  to {
+    rotate: -360deg;
+  }
+}
+
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-top: 1px solid var(--edge);
+}
+
+.table h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.table small {
+  color: var(--soft);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.triage {
+  min-height: 158px;
+  padding: 18px 28px 22px;
+  transition: background 0.15s;
+}
+
+.triage .pile {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  padding: 20px 16px 28px 28px;
+}
+
+.stage {
+  min-height: 190px;
+  padding: 13px 10px 10px;
+  border-top: 5px solid var(--of);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--of) var(--tint), var(--back));
+  transition: background 0.15s;
+}
+
+.stage h2 {
+  padding: 0 6px 10px;
+}
+
+.stage .pile,
+.aside .pile {
+  display: grid;
+  gap: 8px;
+}
+
+.table [data-over]:is(.stage, .aside, .triage) {
+  background: color-mix(in srgb, var(--of) 24%, var(--back));
+}
+
+/* --- A card --- */
+.table .card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-content: start;
+  gap: 5px 10px;
+  width: 100%;
+  min-height: 74px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px #0000000f;
+  font: inherit;
+  cursor: grab;
+  transition: border-color 0.15s;
+  touch-action: pan-y;
+}
+
+.triage .card {
+  border-color: var(--edge);
+}
+
+.table .card:hover {
+  border-color: color-mix(in srgb, var(--of) 60%, var(--edge));
+}
+
+.table .card:active {
+  scale: none;
+}
+
+.card .title {
+  text-wrap: pretty;
+}
+
+.face {
+  width: 28px;
+  height: 28px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.steps.all {
+  color: var(--done);
+}
+
+.table .remark {
+  color: color-mix(in srgb, var(--of, var(--review)) 62%, var(--ink));
+  font-size: 14px;
+}
+
+.card .remark {
+  grid-column: 1 / -1;
+}
+
+.card[data-lifted] {
+  opacity: 0.35;
+}
+
+.slot {
+  min-height: 60px;
+  border: 2px dashed color-mix(in srgb, var(--of) 70%, transparent);
+  border-radius: 6px;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.table .ghost {
+  position: absolute;
+  z-index: 1;
+  box-shadow: 0 6px 18px #00000030;
+}
+
+.table .ghost.held {
+  top: 0;
+  left: 0;
+  rotate: 2.5deg;
+  box-shadow: 0 14px 34px #00000045;
+}
+
+.table[data-dragging],
+.table[data-dragging] * {
+  cursor: grabbing !important;
+}
+
+.table .new {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  align-content: center;
+  border-color: var(--blue);
+}
+
+.new input {
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: none !important;
+  background: none;
+  color: inherit;
+  font: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* --- Not now and Done, closed most of the time --- */
+.aside {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 58px;
+  border-right: 6px solid var(--of);
+  background: color-mix(in srgb, var(--of) var(--tint), var(--back));
+  transition: background 0.15s;
+}
+
+.table .aside .name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 0;
+  writing-mode: vertical-rl;
+  justify-self: center;
+  width: 100%;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.aside:not([data-open]) .name {
+  grid-row: 1 / -1;
+}
+
+.name span {
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.aside[data-open] {
+  width: clamp(270px, 25vw, 340px);
+}
+
+.table .aside[data-open] .name {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  padding: 18px 16px 12px;
+  writing-mode: horizontal-tb;
+}
+
+.aside .pile {
+  align-content: start;
+  padding: 0 10px 20px;
+}
+
+/* --- Hermes --- */
+.hermes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: translate 0.65s cubic-bezier(0.3, 0.75, 0.25, 1);
+}
+
+.hermes svg {
+  display: block;
+  fill: #e8a13a;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px #0005);
+  transition: scale 0.15s;
+}
+
+.hermes[data-grabs] svg {
+  scale: 0.84;
+}
+
+.hermes span {
+  position: absolute;
+  top: 17px;
+  left: 14px;
+  padding: 2px 9px 3px;
+  border-radius: 3px 11px 11px;
+  background: #e8a13a;
+  color: #2a1a05;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table .heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* --- Celebrations --- */
+.layer i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 13px;
+}
+
+.layer .bean {
+  width: 13px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #6d4022 44%, #2f190b 45% 56%, #7a4a29 57%);
+}
+
+/* --- The receipt --- */
+.table .receipt {
+  position: absolute;
+  right: max(64px, 8vw);
+  bottom: 0;
+  z-index: 7;
+  width: 264px;
+  border-radius: 0;
+  overflow: hidden; /* the slot it comes out of */
+  cursor: pointer;
+}
+
+.table .receipt:active {
+  scale: none;
+}
+
+.receipt .paper {
+  display: grid;
+  gap: 4px;
+  margin: 24px 24px 0;
+  padding: 18px 18px 26px;
+  background: #fdfcf8;
+  color: #1d1b19;
+  font: 13px/1.4 ui-monospace, 'DejaVu Sans Mono', Menlo, monospace;
+  text-align: center;
+  box-shadow: 0 0 22px #0004;
+  /* The printer works in short pulls. */
+  animation: print 2s steps(22) backwards;
+}
+
+.receipt :is(canvas, .blank) {
+  display: block;
+  width: 132px;
+  height: 182px;
+  margin: 0 auto 8px;
+  image-rendering: pixelated;
+}
+
+.receipt b {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.receipt .sum {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt i {
+  font-style: normal;
+}
+
+.receipt .rule {
+  margin: 4px 0;
+  border-top: 1px dashed #1d1b19;
+}
+
+.table .receipt small {
+  color: inherit;
+}
+
+@keyframes print {
+  from {
+    translate: 0 100%;
+  }
+}
+
+/* --- A card up close --- */
+.table .veil {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #0c121770;
+  animation: arrive-flat 0.2s;
+}
+
+.table .open {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 20px 26px 26px;
+  border-top: 6px solid var(--of);
+  border-radius: 8px;
+  background: var(--back);
+  box-shadow: 0 20px 60px #0006;
+}
+
+.open .where {
+  color: color-mix(in srgb, var(--of) 62%, var(--ink));
+  font-size: 14px;
+}
+
+.table .open h2 {
+  margin: 4px 30px 12px 0;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.open p + p {
+  margin-top: 10px;
+}
+
+.open .by {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.table .open .along {
+  margin-top: 22px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.table .moves button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-bottom: 3px solid var(--of);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--of) 15%, var(--back));
+}
+
+.table .moves button:hover {
+  background: color-mix(in srgb, var(--of) 28%, var(--back));
+}
+
+.table .shut {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+@keyframes arrive-flat {
+  from {
+    opacity: 0;
+  }
+}
+
+/* One column under the other, with the two at the side along the bottom. */
+@media (max-width: 760px) {
+  .strip {
+    padding-inline: 16px;
+  }
+
+  .top {
+    padding: 16px 16px 14px;
+  }
+
+  .top h1 {
+    flex: 1;
+    font-size: 28px;
+  }
+
+  .table .wormhole {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sheet {
+    display: block;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .band {
+    display: block;
+  }
+
+  .triage {
+    min-height: 0;
+    padding: 14px 16px 18px;
+  }
+
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .stage {
+    min-height: 120px;
+  }
+
+  .table .aside {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    width: 50%;
+    border: 0;
+    border-top: 5px solid var(--of);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .aside[data-column='done'] {
+    left: 50%;
+  }
+
+  .table .aside .name,
+  .table .aside[data-open] .name {
+    flex-direction: row-reverse;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0;
+    writing-mode: horizontal-tb;
+  }
+
+  .table .aside[data-open] {
+    left: 0;
+    z-index: 5;
+    width: 100%;
+    max-height: 72%;
+    overflow: auto;
+    box-shadow: 0 -10px 40px #0004;
+  }
+
+  .table .receipt {
+    right: calc(50% - 132px);
+    bottom: calc(57px + env(safe-area-inset-bottom));
+  }
+
+  .new input {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table,
+  .hermes,
+  .receipt .paper,
+  .wormhole svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}

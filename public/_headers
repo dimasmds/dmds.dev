@@ -1,19 +1,5 @@
-# Cache static assets aggressively
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-# The 3D room: each version has an address of its own
+# Their addresses change with what is in them, so browsers may keep them for good
 /room/*
   Cache-Control: public, max-age=31536000, immutable
-
-# HTML pages - revalidate frequently for SEO updates
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
-
-# Sitemap & robots
-/sitemap.xml
-  Content-Type: application/xml
-  Cache-Control: public, max-age=3600
-
-/robots.txt
-  Cache-Control: public, max-age=3600
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
