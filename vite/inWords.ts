@@ -29,6 +29,6 @@ export const inWords = (): Plugin => ({
     ]
     return html
       .replace('<!-- things -->', () => parts.map(([title, body]) => `<h2>${title}</h2>${body}`).join(''))
-      .replace('<!-- facts -->', () => facts({ '@type': 'WebSite', name: AUTHOR, url: `${SITE}/`, author: person, publisher: person }))
+      .replace('<!-- facts -->', () => facts({ '@type': 'WebSite', name: AUTHOR, alternateName: 'dmds.dev', url: `${SITE}/`, author: person, publisher: person }))
   },
 })

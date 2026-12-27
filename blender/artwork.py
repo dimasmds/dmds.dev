@@ -1104,8 +1104,8 @@ def svg(path, width):
 
 
 def draw_lanyard():
-    """The strap and the card on it. All drawn again, except for the portrait, which comes from a photo
-    of the card. The number on it is private: what is blurred here is another one."""
+    """The strap and a work card on it. The design is made up, so that nobody can copy the real one from here:
+    other colours, another layout, a drawn person instead of a photo, and no number or code."""
     inter = "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf"
 
     def letters(size, weight):
@@ -1115,84 +1115,46 @@ def draw_lanyard():
 
     logo = svg(ROOT / "assets/logos/dicoding.svg", 2000).getchannel("A")
 
-    def stamp(img, mask, size, corner, ink, turn=0):
-        mask = mask.resize(size, Image.LANCZOS)
-        if turn:
-            mask = mask.rotate(turn, Image.BICUBIC, expand=True)
-        img.paste(Image.new("RGB", mask.size, ink), corner, mask)
+    def stamp(img, wide, corner, ink):
+        mask = logo.resize((round(wide), round(wide * logo.height / logo.width)), Image.LANCZOS)
+        img.paste(Image.new("RGB", mask.size, ink), (round(corner[0]), round(corner[1])), mask)
+
+    green, light, paper, ink, soft = (18, 92, 80), (196, 224, 208), (247, 246, 240), (30, 36, 36), (92, 104, 102)
 
     # The card, 1000 x 1710.
     w, h = CARD
-    navy, black, pale, white = (38, 38, 92), (24, 26, 36), (226, 226, 240), (244, 244, 250)
-    big = Image.new("RGB", (2 * w, 2 * h), navy)
+    big = Image.new("RGB", (2 * w, 2 * h), paper)
     d = ImageDraw.Draw(big)
-    shape = lambda points, ink: d.polygon([(2 * x, 2 * y) for x, y in points], fill=ink)
-    curve = lambda points: smooth(points)[12:-24]  # not back to its start
-    shape([(1000, 0), (330, 0), *curve([(300, -60), (345, 30), (420, 130), (500, 205), (600, 288), (700, 338), (800, 375), (900, 397), (1000, 406), (1100, 408), (1200, 400)]), (1100, 0)], black)
-    shape([(0, h), (0, 1146), *curve([(-100, 1140), (0, 1146), (200, 1150), (350, 1130), (500, 1094), (650, 1038), (800, 960), (900, 892), (1000, 812), (1080, 740), (1160, 660)]), (1100, h)], pale)
+    x, y, r = 500, 700, 300
+    d.rectangle([0, 0, 2 * w, 2 * 700], fill=green)
+    d.ellipse([2 * (x - r - 26), 2 * (y - r - 26), 2 * (x + r + 26), 2 * (y + r + 26)], fill=paper)
+    round_mask = Image.new("L", big.size, 0)
+    ImageDraw.Draw(round_mask).ellipse([2 * (x - r), 2 * (y - r), 2 * (x + r), 2 * (y + r)], fill=255)
+    person = Image.new("RGB", big.size, light)
+    e = ImageDraw.Draw(person)
+    e.rounded_rectangle([2 * (x - 215), 2 * (y + 120), 2 * (x + 215), 2 * (y + 460)], 2 * 150, fill=green)
+    e.ellipse([2 * (x - 112), 2 * (y - 170), 2 * (x + 112), 2 * (y + 76)], fill=green)
+    big.paste(person, (0, 0), round_mask)
     card = big.resize(CARD, Image.LANCZOS)
-
-    photo = Image.open(ROOT / "reference/lanyard.jpg").convert("RGB").transform(CARD, Image.PERSPECTIVE, (0.2308976, -0.01125235, 383.0, 0.05210999, 0.20937785, 2025.5, 2.573e-05, -4.37e-06), Image.BICUBIC)
-    # Without the grain of the small photo: colours softer than light and dark.
-    light, *colours = photo.convert("YCbCr").split()
-    photo = Image.merge("YCbCr", [light.filter(ImageFilter.MedianFilter(7)).filter(ImageFilter.GaussianBlur(3.2)), *(c.filter(ImageFilter.GaussianBlur(11)) for c in colours)]).convert("RGB")
-    lit = np.clip((np.asarray(photo, float) - 9) * np.array([1.95, 1.86, 1.62]), 0, 255) / 255  # as in daylight
-    portrait = Image.fromarray(np.uint8(255 * lit ** 0.92)).filter(ImageFilter.UnsharpMask(9, 55, 0))
-    shirt = [(540, 1092), (420, 1150), (325, 1198), (262, 1248), (218, 1370), (190, 1480), (139, 1654), (188, 1697), (260, 1722), (600, 1760), (1060, 1760), (1090, 1500), (1060, 1222), (900, 1148), (772, 1096), (755, 1140), (690, 1182), (620, 1190), (570, 1168)]
-    # The lamp over the photo shone on the shirt, so it is evened out.
-    cloth = np.asarray(photo.convert("L").filter(ImageFilter.GaussianBlur(9)), float)
-    folds = np.clip(19 + (cloth - 22) * 0.16, 15, 24)[..., None] * np.array([1.0, 1.02, 1.16])
-    for points, picture, soft in ((shirt, Image.fromarray(np.uint8(folds)), 1.6), (PORTRAIT, portrait, 3.0)):
-        mask = Image.new("L", CARD, 0)
-        ImageDraw.Draw(mask).polygon(smooth(points, 10), fill=255)
-        card.paste(picture, (0, 0), mask.filter(ImageFilter.GaussianBlur(soft)))
-    stamp(card, logo, (505, 126), (394, 1300), white, 5.5)
-    front = Image.new("L", (2 * w, 2 * h), 0)
-    ImageDraw.Draw(front).polygon([(2 * x, 2 * y) for x, y in [(540, h), *curve([(400, 1740), (540, 1700), (700, 1648), (860, 1585), (1000, 1516), (1100, 1460), (1200, 1400)]), (1100, h)]], fill=255)
-    card.paste(Image.new("RGB", CARD, navy), (0, 0), front.resize(CARD, Image.LANCZOS))
-
-    stamp(card, logo, (300, 75), (52, 78), white)
+    stamp(card, 560, (220, 150), paper)
     d = ImageDraw.Draw(card)
-    d.text((48, 408), "Dimas", font=letters(124, 700), fill=white, anchor="ls")
-    d.text((48, 568), "Saputra", font=letters(124, 400), fill=white, anchor="ls")
-    number = Image.new("L", CARD, 0)
-    ImageDraw.Draw(number).text((52, 694), "808080808", font=letters(54, 500), fill=235, anchor="ls")
-    card.paste(Image.new("RGB", CARD, white), (0, 0), number.filter(ImageFilter.GaussianBlur(13)))
+    d.text((500, 1262), "Dimas", font=letters(188, 700), fill=ink, anchor="ms")
+    d.text((500, 1366), "Engineering Manager", font=letters(74, 500), fill=ink, anchor="ms")
+    d.line([(380, 1450), (620, 1450)], fill=green, width=6)
+    d.text((500, 1546), "Stand-in for dmds.dev", font=letters(50, 450), fill=soft, anchor="ms")
+    d.text((500, 1612), "Not valid as an ID", font=letters(50, 450), fill=soft, anchor="ms")
 
     # The strap, lying on its side with the card's end on the left. 8 pixels for a millimetre.
     wide, high = STRAP
-    strap = Image.new("RGB", (2 * wide, 2 * high), (17, 25, 52))
-    d = ImageDraw.Draw(strap)
+    strap = Image.new("RGB", (2 * wide, 2 * high), green)
     k = 2 * 8  # of a millimetre
-    leaf = lambda x0, x1, ink: [d.pieslice([k * x0, k * y, k * x1, k * (y + 26)], 0, 360, fill=ink) for y in (-15, 9)]
-    leaf(30, 66, (24, 36, 100))
-    leaf(50, 84, (17, 25, 52))
-    d.rectangle([k * 66, 0, k * 200, 2 * high], fill=(17, 25, 52))
-    leaf(200, 262, (22, 38, 112))
-    leaf(236, 292, (27, 48, 134))
-    d.rectangle([k * 285, 0, 2 * wide, 2 * high], fill=(20, 38, 88))
-    for x, y, r in ((296, 6, 1.6), (302, 13, 2.6), (309, 7, 1.2)):
-        d.ellipse([k * (x - r), k * (y - r), k * (x + r), k * (y + r)], fill=(104, 134, 176))
-    d.ellipse([k * 16, k * 3.4, k * 29.2, k * 16.6], fill=white)
-    # The g of the logo, seen through its box.
-    box = np.asarray(logo)
-    left = next(x for x in range(box.shape[1] - 40, 0, -1) if box[: round(box.shape[0] * 0.75), x].max() < 30) + 1
-    letter = Image.fromarray(255 - box[:, left:])
-    inside = Image.new("L", letter.size, 0)
-    lw, lh = letter.size
-    ImageDraw.Draw(inside).rectangle([lw * 0.06, lh * 0.06, lw * 0.94, lh * 0.94], fill=255)
-    letter = Image.composite(letter, inside, inside).rotate(-90, expand=True).resize((round(k * 9.4), round(k * 9.4 * lw / lh)), Image.LANCZOS)
-    strap.paste(Image.new("RGB", letter.size, (17, 25, 52)), (round(k * 22.6 - letter.width / 2), round(k * 10 - letter.height / 2)), letter)
-    x = k * 88
-    for word, weight in (("DICODING", 800), ("INDONESIA", 300)):
-        f = letters(k * 9.4, weight)
-        d.text((x, k * 13.4), word, font=f, fill=white, anchor="ls")
-        x += f.getlength(word) + k * 1.8
+    for x in (24, 98, 172, 246):
+        stamp(strap, k * 42, (k * x, k * 10 - k * 21 * logo.height / logo.width), paper)
     strap = strap.resize(STRAP, Image.LANCZOS)
     weave = np.random.default_rng(4).normal(0, 1.6, (high, wide, 1)) + 2.2 * np.sin(np.arange(wide) * 1.9)[None, :, None]
     strap = Image.fromarray(np.uint8(np.clip(np.asarray(strap, float) + weave, 0, 255)))
 
-    sheet = Image.new("RGB", (wide, 1024), (24, 40, 84))
+    sheet = Image.new("RGB", (wide, 1024), green)
     sheet.paste(strap, (0, 0))
     lying = card.resize((round(CARD_PX * w / h), CARD_PX), Image.LANCZOS).rotate(90, expand=True)
     sheet.paste(lying, (16, 1024 - 16 - lying.height))
@@ -1201,8 +1163,6 @@ def draw_lanyard():
 
 CARD, CARD_PX = (1000, 1710), 1360  # as drawn; its height on the sheet
 STRAP = (2560, 160)
-PORTRAIT = [(487, 840), (483, 790), (485, 740), (502, 690), (532, 645), (580, 606), (640, 586), (710, 586), (775, 606), (825, 650), (850, 700), (858, 760), (852, 820), (838, 870), (826, 930), (806, 985),
-            (778, 1015), (773, 1060), (777, 1098), (750, 1150), (690, 1184), (615, 1190), (565, 1166), (533, 1112), (536, 1040), (540, 1000), (526, 938), (506, 928), (492, 893)]
 
 
 def tune_wall():

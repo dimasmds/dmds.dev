@@ -23,4 +23,4 @@ PINS = [
     ("pinbuk.png", "PINBUK", "Stop number two, and my first full-time job. Still in college, too.", 0.078, (0.226, -0.161), 2.0),
 ]
 # It hangs on the same rack.
-LANYARD = ("My lanyard", "Been hanging around at Dicoding since 2019.")
+LANYARD = ("My lanyard", "Been hanging around at Dicoding since 2019. This card is a stand-in for the real one.")

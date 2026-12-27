@@ -42,7 +42,7 @@ export function notebookPage(it: Notebook, all: Notebook[]): Page {
   const related = relatedTo(it, all)
   return {
     lang: 'id',
-    head: `${meta({ title: `${title} | ${AUTHOR}`, name: title, summary, address, picture, type: 'article' })}
+    head: `${it.picture?.startsWith('https:') ? `<link rel="preconnect" href="${new URL(it.picture).origin}" />\n    ` : ''}${meta({ title: `${title} | ${AUTHOR}`, name: title, summary, address, picture, type: 'article' })}
     <meta property="article:published_time" content="${date}" />
     ${tags.map((tag) => `<meta property="article:tag" content="${safe(tag)}" />`).join('')}
     ${facts({ '@type': 'BlogPosting', headline: title, description: summary, datePublished: date, inLanguage: 'id', image: whole(picture), url: whole(address), mainEntityOfPage: whole(address), keywords: tags.join(', '), articleSection: SUBJECTS[about], author: person, publisher: person, ...(audio && { audio: { '@type': 'AudioObject', contentUrl: whole(`${address}audio.mp3`), encodingFormat: 'audio/mpeg' } }) })}

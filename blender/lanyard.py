@@ -1,4 +1,4 @@
-"""The lanyard with the office card, hung over the front bar of the wire rack. Uses the helpers in detail.py.
+"""The lanyard with a made-up card, hung over the front bar of the wire rack. Uses the helpers in detail.py.
 Local axes match the room: the wall is behind, X to the right, Z up. The origin is the middle of the bar.
 """
 
@@ -56,7 +56,7 @@ def ribbon(name, path, mat, start=0.0):
 
 
 def plain_uv(obj):
-    """All of it in the plain blue next to the card on the sheet."""
+    """All of it in the plain colour next to the card on the sheet."""
     layer = obj.data.uv_layers.get("UVMap") or obj.data.uv_layers.new(name="UVMap")
     for loop in layer.data:
         loop.uv = (0.8, 0.4)
