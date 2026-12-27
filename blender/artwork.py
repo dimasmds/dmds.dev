@@ -1105,7 +1105,7 @@ def svg(path, width):
 
 def draw_lanyard():
     """The strap and a work card on it. The design is made up, so that nobody can copy the real one from here:
-    other colours, another layout, a drawn person instead of a photo, and no number or code."""
+    another layout, a drawn person instead of a photo, and no number or code."""
     inter = "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf"
 
     def letters(size, weight):
@@ -1119,34 +1119,34 @@ def draw_lanyard():
         mask = logo.resize((round(wide), round(wide * logo.height / logo.width)), Image.LANCZOS)
         img.paste(Image.new("RGB", mask.size, ink), (round(corner[0]), round(corner[1])), mask)
 
-    green, light, paper, ink, soft = (18, 92, 80), (196, 224, 208), (247, 246, 240), (30, 36, 36), (92, 104, 102)
+    blue, light, paper, ink, soft = (45, 62, 80), (200, 212, 224), (247, 247, 245), (30, 36, 42), (92, 102, 112)
 
     # The card, 1000 x 1710.
     w, h = CARD
     big = Image.new("RGB", (2 * w, 2 * h), paper)
     d = ImageDraw.Draw(big)
     x, y, r = 500, 700, 300
-    d.rectangle([0, 0, 2 * w, 2 * 700], fill=green)
+    d.rectangle([0, 0, 2 * w, 2 * 700], fill=blue)
     d.ellipse([2 * (x - r - 26), 2 * (y - r - 26), 2 * (x + r + 26), 2 * (y + r + 26)], fill=paper)
     round_mask = Image.new("L", big.size, 0)
     ImageDraw.Draw(round_mask).ellipse([2 * (x - r), 2 * (y - r), 2 * (x + r), 2 * (y + r)], fill=255)
     person = Image.new("RGB", big.size, light)
     e = ImageDraw.Draw(person)
-    e.rounded_rectangle([2 * (x - 215), 2 * (y + 120), 2 * (x + 215), 2 * (y + 460)], 2 * 150, fill=green)
-    e.ellipse([2 * (x - 112), 2 * (y - 170), 2 * (x + 112), 2 * (y + 76)], fill=green)
+    e.rounded_rectangle([2 * (x - 215), 2 * (y + 120), 2 * (x + 215), 2 * (y + 460)], 2 * 150, fill=blue)
+    e.ellipse([2 * (x - 112), 2 * (y - 170), 2 * (x + 112), 2 * (y + 76)], fill=blue)
     big.paste(person, (0, 0), round_mask)
     card = big.resize(CARD, Image.LANCZOS)
     stamp(card, 560, (220, 150), paper)
     d = ImageDraw.Draw(card)
     d.text((500, 1262), "Dimas", font=letters(188, 700), fill=ink, anchor="ms")
     d.text((500, 1366), "Engineering Manager", font=letters(74, 500), fill=ink, anchor="ms")
-    d.line([(380, 1450), (620, 1450)], fill=green, width=6)
+    d.line([(380, 1450), (620, 1450)], fill=blue, width=6)
     d.text((500, 1546), "Stand-in for dmds.dev", font=letters(50, 450), fill=soft, anchor="ms")
     d.text((500, 1612), "Not valid as an ID", font=letters(50, 450), fill=soft, anchor="ms")
 
     # The strap, lying on its side with the card's end on the left. 8 pixels for a millimetre.
     wide, high = STRAP
-    strap = Image.new("RGB", (2 * wide, 2 * high), green)
+    strap = Image.new("RGB", (2 * wide, 2 * high), blue)
     k = 2 * 8  # of a millimetre
     for x in (24, 98, 172, 246):
         stamp(strap, k * 42, (k * x, k * 10 - k * 21 * logo.height / logo.width), paper)
@@ -1154,7 +1154,7 @@ def draw_lanyard():
     weave = np.random.default_rng(4).normal(0, 1.6, (high, wide, 1)) + 2.2 * np.sin(np.arange(wide) * 1.9)[None, :, None]
     strap = Image.fromarray(np.uint8(np.clip(np.asarray(strap, float) + weave, 0, 255)))
 
-    sheet = Image.new("RGB", (wide, 1024), green)
+    sheet = Image.new("RGB", (wide, 1024), blue)
     sheet.paste(strap, (0, 0))
     lying = card.resize((round(CARD_PX * w / h), CARD_PX), Image.LANCZOS).rotate(90, expand=True)
     sheet.paste(lying, (16, 1024 - 16 - lying.height))
