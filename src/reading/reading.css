@@ -1,0 +1,114 @@
+/* The pages for reading, in the colours of the computer in the room. */
+:root {
+  color-scheme: light dark;
+  --back: #fbfbfa;
+  --raised: #eeefee;
+  --edge: #d3d6d6;
+  --ink: #1a1e20;
+  --soft: #596165;
+  --red: #c2281b;
+  --good: #1f7a45;
+  --bad: #96620c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --back: #101315;
+    --raised: #191d20;
+    --edge: #2b3135;
+    --ink: #dfe1e1;
+    --soft: #a3aaae;
+    --red: #ff5a4a;
+    --good: #7fc79a;
+    --bad: #e0ad5c;
+  }
+}
+
+*, *::before { box-sizing: border-box; }
+
+body {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 max(20px, env(safe-area-inset-left)) 40px max(20px, env(safe-area-inset-right));
+  background: var(--back);
+  color: var(--ink);
+  font: 18px/1.65 'Schibsted Grotesk Variable', system-ui, sans-serif;
+}
+
+a { color: inherit; text-decoration-color: var(--soft); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--red); }
+:is(a, summary, input):focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 3px; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  font-size: 15px;
+}
+
+.top a { padding: 8px 0; }
+
+a.room {
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+a.room:hover { border-color: var(--red); }
+
+h1 {
+  margin: 36px 0 14px;
+  font-size: clamp(31px, 6.4vw, 50px);
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.when, .list small { color: var(--soft); font-size: 15px; }
+.when { margin: 0 0 26px; }
+.lead { max-width: 34em; margin: 0 0 24px; font-size: 20px; line-height: 1.5; }
+
+.listen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 22px; font-size: 15px; }
+.listen audio { flex: 1 1 280px; height: 44px; }
+
+.parts { margin: 0 0 30px; padding: 6px 0; border-block: 1px solid var(--edge); font-size: 16px; }
+.parts summary { padding: 6px 0; cursor: pointer; }
+.parts ol { margin: 4px 0 10px; padding-left: 1.4em; }
+.parts li { padding: 4px 0; }
+.parts li::marker { color: var(--soft); }
+
+aside { margin-top: 64px; padding-top: 8px; border-top: 1px solid var(--edge); }
+:is(aside, .all) h2 { margin: 28px 0 6px; font-size: 22px; font-weight: 550; }
+
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { padding: 13px 0; }
+.list li + li { border-top: 1px solid var(--edge); }
+.list a { display: block; font-weight: 550; line-height: 1.35; text-decoration-color: transparent; }
+.list a:hover { text-decoration-color: var(--red); }
+
+.subjects { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; font-size: 15px; }
+.subjects legend { position: absolute; clip-path: inset(50%); }
+.subjects label { padding: 7px 13px; border: 1px solid var(--edge); border-radius: 6px; cursor: pointer; }
+.subjects input { position: absolute; opacity: 0; }
+.subjects label:has(:checked) { background: var(--ink); color: var(--back); }
+.subjects label:has(:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* Only what is chosen, without a script. */
+.all:has([value='Leadership']:checked) li:not([data-about='Leadership']),
+.all:has([value='Family']:checked) li:not([data-about='Family']),
+.all:has([value='Faith']:checked) li:not([data-about='Faith']),
+.all:has([value='Technology']:checked) li:not([data-about='Technology']),
+.all:has([value='Stories']:checked) li:not([data-about='Stories']) { display: none; }
+
+.foot { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--edge); font-size: 15px; }
+.foot a { padding: 6px 0; }
+
+.lost { padding-top: 14vh; }
+.lost a { display: inline-block; margin: 0 18px 12px 0; }
+
+@media print { .top, .listen, .parts, aside, .foot { display: none; } }

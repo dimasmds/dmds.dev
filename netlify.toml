@@ -1,10 +1,17 @@
 [build]
-  command = "npm run build:prerender"
+  command = "npm run build"
   publish = "dist"
 
-# SPA fallback: serve prerendered static files first (automatic),
-# then fall back to index.html for any unmatched routes
+[build.environment]
+  NODE_VERSION = "24"
+
+# Pages of the old site, which are now on the computer in the room
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/talks"
+  to = "/#monitor-talks"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/#monitor-linkedin"
+  status = 301
