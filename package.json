@@ -21,7 +21,7 @@
     "dev": "vite",
     "dev:netlify": "netlify dev",
     "build": "vite build",
-    "build:prerender": "vite build && node scripts/prerender.mjs",
+    "build:prerender": "vite build && node scripts/prerender.mjs && node scripts/room.mjs",
     "preview": "vite preview",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0"
   },
